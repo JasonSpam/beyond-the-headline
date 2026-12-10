@@ -22,3 +22,4 @@ Course media project (Latinx media representation). A single-page interactive si
 ## Lessons and things to watch
 - 2026-12-10: Initial build. The page needs a personal element if the instructor asks for original content (proposal already invites feedback on this). A short personal narrative section or a single interview would be the easiest addition.
 - 2026-12-10: Network access for installs is off in the build sandbox, so the page uses no libraries.
+- 2026-12-10: Site copy rewritten in the owner's voice (pointed, parenthetical side thoughts, formal register with flair, minimal colons in prose). Keep that voice for any new text. Do not invent personal anecdotes; the only first-person line ("Why I made this") uses facts the owner stated (works and studies remotely). Swap in a real anecdote if the owner supplies one.
