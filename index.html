@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Headline</title>
+<meta name="claude:search" content="An interactive, single-page media literacy site that challenges the stereotype linking Latinos to crime. Four sections: the media script, the data, real people, and a spot-the-stereotype toolkit. Scrolling explainer with guess-and-compare charts and a practice quiz; styled like a newspaper front page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: newspaper front page. Red = the script, teal = the evidence, marigold = highlight. */
+:root{--paper:#f5f6fa;--card:#ffffff;--ink:#14213d;--muted:#51607d;--line:#d5dae6;--script:#c0322b;--proof:#0b7a75;--mark:#f2b705;--display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e1526;--card:#172038;--ink:#eef1f8;--muted:#a5b0c8;--line:#2c3856;--script:#ff6b61;--proof:#3fd0c9;--mark:#f2b705;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e1526;--card:#172038;--ink:#eef1f8;--muted:#a5b0c8;--line:#2c3856;--script:#ff6b61;--proof:#3fd0c9;--mark:#f2b705;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{max-width:65ch;margin:0 0 1em}a{color:var(--proof)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#script">Skip to content</a>
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;background:var(--mark);color:#14213d;padding:8px 12px;border-radius:6px;z-index:20}
+.skip:focus{left:8px}
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:2px solid var(--ink)}
+.top-in{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:.01em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 10px;border-radius:6px;border:1px solid transparent}
+.top nav a:hover{border-color:var(--ink)}
+.top nav a span{color:var(--script);margin-right:4px}
+.hero{max-width:1000px;margin:0 auto;padding:40px 16px 28px}
+.kicker{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--script);margin:0 0 10px}
+.hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:-.02em}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit;padding:0 .08em}
+.dek{font-size:1.25rem;color:var(--muted);margin-top:16px}
+.byline{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:20px;max-width:none}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Beyond the Headline</div>
+    <nav aria-label="Sections">
+      <a href="#script"><span>1</span>The script</a>
+      <a href="#data"><span>2</span>The data</a>
+      <a href="#people"><span>3</span>The people</a>
+      <a href="#toolkit"><span>4</span>The toolkit</a>
+    </nav>
+  </div>
+</header>
+<section class="hero" aria-labelledby="t">
+  <p class="kicker">A media literacy project on Latinos and the crime stereotype</p>
+  <h1 id="t">Beyond the <mark>Headline</mark></h1>
+  <p class="dek">Some stereotypes announce themselves. The most damaging ones repeat quietly until they sound like common sense. This site takes the crime stereotype apart one claim at a time: where it comes from, what the evidence says, who it leaves out, and how to spot it yourself.</p>
+  <p class="byline">A media project by Jason Pham. All figures link to their sources at the bottom of the page.</p>
+</section>
+
+<style>
+.sec{max-width:1000px;margin:0 auto;padding:44px 16px;border-top:2px solid var(--ink)}
+.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:8px;flex-wrap:wrap}
+.num{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:1;color:var(--script)}
+.sec h2{font-weight:800;font-size:clamp(1.9rem,5vw,3rem)}
+.lede{font-size:1.15rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:20px}
+.fcard{background:var(--card);border:2px solid var(--ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.fcard .frame{padding:16px 18px;border-bottom:2px dashed var(--line)}
+.tag{display:inline-block;font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.tag.s{background:var(--script);color:#fff}
+.tag.p{background:var(--proof);color:#fff}
+:root[data-theme="dark"] .tag.s,:root[data-theme="dark"] .tag.p{color:#0e1526}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.s,:root:not([data-theme="light"]) .tag.p{color:#0e1526}}
+.fcard h3{font-size:1.4rem;margin-bottom:6px}
+.fcard .frame p,.fcard .read p{margin:0}
+.fcard .read{padding:16px 18px;background:color-mix(in srgb,var(--proof) 8%,var(--card))}
+.callout{margin-top:24px;padding:16px 18px;border-left:6px solid var(--mark);background:var(--card);border-radius:0 10px 10px 0}
+.callout p{margin:0}
+</style>
+<main>
+<section class="sec" id="script" aria-labelledby="h1s">
+  <div class="sec-head"><span class="num" aria-hidden="true">1</span><h2 id="h1s">The script</h2></div>
+  <p class="lede">A stereotype works like a script: the audience already knows the plot before the scene starts. Film scholar Charles Ramírez Berg traced a handful of recurring Latino types in U.S. cinema over more than a century, among them the bandido, the harlot, the male buffoon, the female clown, the Latin lover, and the dark lady. Anthropologist Leo Chavez found a parallel pattern in news and politics, which he calls the Latino Threat Narrative: the idea that Latinos, immigrant or U.S.-born, are an invading force and a danger to the nation.</p>
+  <p>Four patterns carry most of the crime script. Each card shows the pattern, then what it does to the viewer.</p>
+  <div class="cards">
+    <article class="fcard">
+      <div class="frame"><span class="tag s">The pattern</span><h3>Status as a noun</h3><p>A person is called "an illegal" instead of being described by what they did, or by nothing at all.</p></div>
+      <div class="read"><span class="tag p">The read</span><p>A status becomes an identity. Because the label is about who someone is, it quietly suggests that the person is the offense. Nothing in the label tells you what, if anything, they actually did.</p></div>
+    </article>
+    <article class="fcard">
+      <div class="frame"><span class="tag s">The pattern</span><h3>The bandido, updated</h3><p>The cartel boss, the tattooed gang member, the menacing stranger. Latino characters cast mainly as criminals in crime dramas and action films.</p></div>
+      <div class="read"><span class="tag p">The read</span><p>Ramírez Berg's bandido is Hollywood's oldest Latino villain. The costume changes with the decade, but the logic stays the same: the character's ethnicity does the work that writing a motive should do.</p></div>
+    </article>
+    <article class="fcard">
+      <div class="frame"><span class="tag s">The pattern</span><h3>The border at night</h3><p>Dark, grainy footage of people crossing, cut in next to crime reporting.</p></div>
+      <div class="read"><span class="tag p">The read</span><p>Editing creates a claim nobody has to state. Place migration footage beside a crime story and viewers connect the two, even though the footage proves nothing about either.</p></div>
+    </article>
+    <article class="fcard">
+      <div class="frame"><span class="tag s">The pattern</span><h3>Waves, floods, invasions</h3><p>Headlines and covers that describe people with the vocabulary of disasters and armies.</p></div>
+      <div class="read"><span class="tag p">The read</span><p>Chavez analyzed decades of magazine covers that used this kind of language. Natural-disaster and military words turn individuals into a force to be stopped, which makes fear feel like a reasonable response.</p></div>
+    </article>
+  </div>
+  <div class="callout"><p><strong>Why repetition matters.</strong> No single image is the problem. The effect comes from seeing the same pairing again and again, without the facts ever appearing alongside it. Section 2 supplies the facts.</p></div>
+</section>
+
+<style>
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px;margin-top:20px}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:18px}
+.panel h3{font-size:1.35rem;margin-bottom:6px}
+.panel p{margin-bottom:.7em}
+.q{font-weight:700}
+.big{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:var(--proof)}
+.slider-row{display:flex;gap:12px;align-items:center;margin:10px 0}
+.slider-row input{flex:1;accent-color:var(--script);min-width:0}
+.slider-row output{font-family:var(--display);font-weight:800;font-size:1.5rem;min-width:3.2ch;text-align:right;color:var(--script)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:300px;margin:12px 0}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--proof)}
+.dots i.guess{box-shadow:0 0 0 2px var(--script)}
+.note{font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font:inherit;font-weight:600;font-size:.95rem;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.bars{display:grid;gap:12px;margin:14px 0}
+.bar-label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:4px}
+.track{background:var(--line);border-radius:6px;height:26px;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .5s ease}
+.fill.a{background:var(--script)}.fill.b{background:var(--proof)}
+.limits{margin-top:16px;border:2px solid var(--mark);border-radius:10px;padding:14px 18px;background:var(--card)}
+.limits h3{font-size:1.15rem;margin-bottom:6px}
+.limits ul{margin:0;padding-left:1.2em}.limits li{margin-bottom:.35em}
+</style>
+<section class="sec" id="data" aria-labelledby="h2s">
+  <div class="sec-head"><span class="num" aria-hidden="true">2</span><h2 id="h2s">The data</h2></div>
+  <p class="lede">The script says Latinos are a crime problem. Here is what the numbers say. Two of the panels let you make a guess first, so you can see how far the script has moved your expectations.</p>
+  <div class="row2">
+    <div class="panel" id="p-cit">
+      <h3>Who is actually a citizen?</h3>
+      <p class="q">Out of every 100 Latinos in the U.S., how many are U.S. citizens? Drag to guess.</p>
+      <div class="slider-row"><label for="g1" class="note">Your guess</label><input id="g1" type="range" min="0" max="100" value="50"><output id="g1o" for="g1">50</output></div>
+      <div class="dots" id="dots" role="img" aria-label="A grid of 100 dots. 79 are filled, representing U.S. citizens."></div>
+      <p><span class="big">79</span> of every 100. Pew Research Center reports that 79% of U.S. Latinos were citizens in 2024, and about two-thirds were citizens by birth. <span id="g1msg"></span></p>
+      <p class="note">Filled dots are the actual figure. Red rings show your guess.</p>
+    </div>
+    <div class="panel" id="p-arr">
+      <h3>Who gets arrested more?</h3>
+      <p class="q">A study of Texas arrest records from 2012 to 2018 compared undocumented immigrants with U.S.-born citizens. Pick an offense type.</p>
+      <div class="tabs" role="group" aria-label="Offense type">
+        <button type="button" aria-pressed="true" data-k="violent">Violent</button>
+        <button type="button" aria-pressed="false" data-k="drug">Drug</button>
+        <button type="button" aria-pressed="false" data-k="property">Property</button>
+      </div>
+      <div class="bars" aria-live="polite">
+        <div><div class="bar-label"><span>Undocumented immigrants</span><span id="v-un">1×</span></div><div class="track"><div class="fill b" id="f-un" style="width:25%"></div></div></div>
+        <div><div class="bar-label"><span>U.S.-born citizens</span><span id="v-us">over 2×</span></div><div class="track"><div class="fill a" id="f-us" style="width:50%"></div></div></div>
+      </div>
+      <p id="arr-msg">U.S.-born citizens were over 2 times more likely than undocumented immigrants to be arrested for violent crimes. Bars show arrest likelihood, with undocumented immigrants as the baseline of 1.</p>
+    </div>
+  </div>
+  <div class="panel" id="p-rep" style="margin-top:16px">
+    <h3>Who gets to appear on screen?</h3>
+    <p>The criminal stereotype is not balanced by other portrayals, because there are so few Latino roles overall. In the 2018–19 season, Latinos held about 5.3% of broadcast TV roles while making up more than 18% of the population (UCLA Hollywood Diversity Report, 2020). Today about 20% of Americans are Hispanic (Pew, 2024).</p>
+    <div class="bars">
+      <div><div class="bar-label"><span>Share of the U.S. population</span><span>18.5%</span></div><div class="track"><div class="fill b" style="width:18.5%"></div></div></div>
+      <div><div class="bar-label"><span>Share of broadcast TV roles</span><span>5.3%</span></div><div class="track"><div class="fill a" style="width:5.3%"></div></div></div>
+    </div>
+    <p class="note" style="margin:0">Population share is the figure used in the UCLA report for that period.</p>
+  </div>
+  <div class="limits">
+    <h3>Read the fine print</h3>
+    <ul>
+      <li>The Texas study measures <strong>arrests</strong>, not convictions, in <strong>one state</strong> over seven years.</li>
+      <li>It compares <strong>undocumented immigrants</strong> specifically. Most Latinos are citizens, so this is one slice of the question, not a verdict on all Latinos.</li>
+      <li>It fits a wider pattern: the authors note that research generally finds immigrants less crime-prone than their native-born peers.</li>
+      <li>"Latino" is not one group. Treating a population of about 68 million people as a single crime statistic is part of the stereotype.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-top:20px}
+.person{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:18px}
+.person .role{font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--proof);margin:0 0 4px}
+.person h3{font-size:1.5rem;margin-bottom:8px}
+.person p{margin-bottom:.6em}
+.person ul{margin:0 0 .6em;padding-left:1.2em}
+.person .src{font-size:.88rem;color:var(--muted);margin:0}
+</style>
+<section class="sec" id="people" aria-labelledby="h3s">
+  <div class="sec-head"><span class="num" aria-hidden="true">3</span><h2 id="h3s">The people</h2></div>
+  <p class="lede">The script has room for one kind of Latino. These four lives, all documented in public records, do not fit it. They span science, law, labor, and space.</p>
+  <div class="people">
+    <article class="person">
+      <p class="role">Astronaut and engineer</p><h3>Ellen Ochoa</h3>
+      <ul>
+        <li>In 1993 she became the first Hispanic woman in space, on the nine-day STS-56 mission aboard the Space Shuttle Discovery.</li>
+        <li>She flew four shuttle missions, then served as director of NASA's Johnson Space Center from 2013 to 2018, its first Hispanic director.</li>
+      </ul>
+      <p class="src">Source: NASA biography.</p>
+    </article>
+    <article class="person">
+      <p class="role">Chemist</p><h3>Mario Molina</h3>
+      <ul>
+        <li>Born in Mexico City, he showed in 1974, with Sherwood Rowland, that CFC gases damage the ozone layer.</li>
+        <li>He shared the 1995 Nobel Prize in Chemistry. It was the first Nobel to recognize research on human impact on the environment.</li>
+      </ul>
+      <p class="src">Sources: Nobel Prize organization; MIT News.</p>
+    </article>
+    <article class="person">
+      <p class="role">Supreme Court justice</p><h3>Sonia Sotomayor</h3>
+      <ul>
+        <li>Born in the Bronx to Puerto Rican parents, she was confirmed by the Senate on August 6, 2009, by a vote of 68 to 31.</li>
+        <li>She is the first Hispanic justice in the history of the Supreme Court.</li>
+      </ul>
+      <p class="src">Sources: NPR; PBS NewsHour.</p>
+    </article>
+    <article class="person">
+      <p class="role">Labor leader and organizer</p><h3>Dolores Huerta</h3>
+      <ul>
+        <li>In 1962 she and César Chávez founded the National Farm Workers Association, which became the United Farm Workers.</li>
+        <li>She received the Presidential Medal of Freedom in 2012 and is credited with the rallying cry "Sí, se puede."</li>
+      </ul>
+      <p class="src">Sources: National Park Service; Britannica.</p>
+    </article>
+  </div>
+  <div class="callout"><p><strong>A caution about this section.</strong> Famous achievers prove that the stereotype is wrong, but nobody should have to be extraordinary to be treated fairly. Most Latinos are teachers, nurses, electricians, cooks, students, and neighbors. The point is range, not a respectability test.</p></div>
+</section>
+
+<style>
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:20px;counter-reset:q}
+.check{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px 16px}
+.check h3{font-size:1.1rem;margin-bottom:4px}
+.check h3::before{counter-increment:q;content:counter(q);display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:var(--card);font-size:.85em;margin-right:8px}
+.check p{margin:0;font-size:.98rem}
+.practice{margin-top:28px}
+.practice h3{font-size:1.6rem;margin-bottom:4px}
+.ex{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:16px 18px;margin-top:14px}
+.ex blockquote{margin:6px 0 10px;padding:8px 12px;border-left:6px solid var(--script);font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.25}
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.flags label{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem;cursor:pointer}
+.flags input{accent-color:var(--script)}
+.ex button.go{font:inherit;font-weight:700;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--mark);color:#14213d;cursor:pointer}
+.result{margin-top:10px;font-size:1rem}
+.result.ok{color:var(--proof);font-weight:600}
+footer{max-width:1000px;margin:0 auto;padding:36px 16px 60px;border-top:2px solid var(--ink)}
+footer h2{font-size:1.5rem;margin-bottom:10px}
+footer ul{padding-left:1.1em;margin:0 0 1em}
+footer li{margin-bottom:.45em;font-size:.95rem}
+</style>
+<section class="sec" id="toolkit" aria-labelledby="h4s">
+  <div class="sec-head"><span class="num" aria-hidden="true">4</span><h2 id="h4s">The toolkit</h2></div>
+  <p class="lede">You do not need to memorize statistics to resist a stereotype. Ask these five questions of any story, show, or post that connects Latinos to crime.</p>
+  <div class="checks">
+    <div class="check"><h3>Label or act?</h3><p>Does it describe a person by what they did, or by a status or group? Acts can be reported. Identities are not crimes.</p></div>
+    <div class="check"><h3>Disaster words?</h3><p>Look for waves, floods, invasions, and surges. Those words describe weather and wars, not people.</p></div>
+    <div class="check"><h3>Whose voice?</h3><p>Who gets quoted? If the community being described never speaks, the story is only half told.</p></div>
+    <div class="check"><h3>Where is the data?</h3><p>A claim about "crime" needs a number, a source, and a comparison. One incident is not a trend.</p></div>
+    <div class="check"><h3>Is ethnicity relevant?</h3><p>If you remove the nationality or ethnicity, does the story still make sense? If so, why was it there?</p></div>
+  </div>
+  <div class="practice">
+    <h3>Practice round</h3>
+    <p class="note">These three examples are invented for practice. They are not real headlines. Tick every question that raises a flag, then check.</p>
+    <div id="exs"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Sources</h2>
+  <ul>
+    <li>Light, M. T., He, J., &amp; Robey, J. P. (2020). Comparing crime rates between undocumented immigrants, legal immigrants, and native-born US citizens in Texas. <em>Proceedings of the National Academy of Sciences, 117</em>(51), 32340–32347. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7768760">pmc.ncbi.nlm.nih.gov/articles/PMC7768760</a></li>
+    <li>Chavez, L. R. (2025). <em>The Latino Threat: How Alarmist Rhetoric Misrepresents Immigrants, Citizens, and the Nation</em> (3rd ed.). Stanford University Press. <a href="https://www.sup.org/books/latino-threat">sup.org/books/latino-threat</a></li>
+    <li>Ramírez Berg, C. (2002). <em>Latino Images in Film: Stereotypes, Subversion, and Resistance.</em> University of Texas Press. <a href="https://utpress.utexas.edu/9780292709072/latino-images-in-film/">utpress.utexas.edu</a></li>
+    <li>Pew Research Center (2025). Key facts about U.S. Latinos. <a href="https://www.pewresearch.org/short-reads/2025/10/22/key-facts-about-us-latinos/">pewresearch.org</a></li>
+    <li>UCLA Hollywood Diversity Report (2020), as reported by the Los Angeles Times (June 13, 2021) and CBS News. <a href="https://www.cbsnews.com/amp/news/latinx-actors-writers-underrepresented-in-television-ucla-diversity-report-finds">CBS News summary</a></li>
+    <li>NASA. Ellen Ochoa biography. <a href="https://www.nasa.gov/people/ellen-ochoa">nasa.gov/people/ellen-ochoa</a></li>
+    <li>Nobel Prize organization. Mario J. Molina, Chemistry 1995. <a href="https://www.nobelprize.org/prizes/chemistry/1995/molina/facts/">nobelprize.org</a>; MIT News. <a href="https://news.mit.edu/index%2ephp/1995/chemnobel">news.mit.edu</a></li>
+    <li>NPR (2009). Senate approves Sotomayor confirmation. <a href="https://www.npr.org/transcripts/111629556">npr.org</a></li>
+    <li>National Park Service. Dolores Huerta. <a href="https://www.nps.gov/people/dolores-huerta.htm">nps.gov</a>; Britannica. <a href="https://www.britannica.com/print/article/274794">britannica.com</a></li>
+  </ul>
+  <p class="note">This is a student media project for a course on Latinx media representation. It makes no claim that any group is free of crime. It challenges the idea that ethnicity or immigration status predicts it.</p>
+</footer>
+
+<script>
+(function(){
+  // 100-dot grid and citizenship guess
+  var dots=document.getElementById('dots'),g1=document.getElementById('g1'),o=document.getElementById('g1o'),msg=document.getElementById('g1msg');
+  var els=[];
+  for(var i=0;i<100;i++){var d=document.createElement('i');if(i<79)d.className='on';dots.appendChild(d);els.push(d);}
+  function upd(){
+    var v=+g1.value;o.textContent=v;
+    els.forEach(function(d,i){d.classList.toggle('guess',i<v);});
+    var gap=79-v;
+    msg.textContent=gap===0?'You nailed it.':(gap>0?'You guessed '+gap+' too low.':'You guessed '+(-gap)+' too high.');
+  }
+  g1.addEventListener('input',upd);upd();
+
+  // arrest tabs
+  var data={
+    violent:{us:'over 2×',w:50,t:'U.S.-born citizens were over 2 times more likely than undocumented immigrants to be arrested for violent crimes.'},
+    drug:{us:'2.5×',w:62.5,t:'U.S.-born citizens were 2.5 times more likely than undocumented immigrants to be arrested for drug crimes.'},
+    property:{us:'over 4×',w:100,t:'U.S.-born citizens were over 4 times more likely than undocumented immigrants to be arrested for property crimes.'}
+  };
+  var btns=document.querySelectorAll('.tabs button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-k'),r=data[k];
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    document.getElementById('v-us').textContent=r.us;
+    document.getElementById('f-us').style.width=r.w+'%';
+    document.getElementById('f-un').style.width=(r.w/ (k==='violent'?2:k==='drug'?2.5:4))+'%';
+    document.getElementById('arr-msg').textContent=r.t+' Bars show arrest likelihood, with undocumented immigrants as the baseline of 1.';
+  });});
+
+  // practice round
+  var Q=['Label or act?','Disaster words?','Whose voice?','Where is the data?','Is ethnicity relevant?'];
+  var EX=[
+    {h:'Gang Violence Surges as Illegals Flood Border Town',a:[0,1,3],why:'It labels people by status ("illegals"), uses a flood metaphor, and offers no data behind "surges."'},
+    {h:'Mexican national arrested after downtown robbery, police say',a:[3,4],why:'Nationality is not relevant to the robbery, and an arrest is not a conviction. The story also gives no context on how common such incidents are.'},
+    {h:'Robbery reports down 8% in district; chief credits new street lighting, residents say they feel safer',a:[],why:'This one raises no flags. It cites a figure, names a cause, and includes residents. Not every story needs one.'}
+  ];
+  var host=document.getElementById('exs');
+  EX.forEach(function(e,n){
+    var s=document.createElement('div');s.className='ex';
+    var html='<span class="tag s">Example '+(n+1)+'</span><blockquote>'+e.h+'</blockquote><div class="flags" role="group" aria-label="Flags for example '+(n+1)+'">';
+    Q.forEach(function(q,i){html+='<label><input type="checkbox" data-i="'+i+'"> '+q+'</label>';});
+    html+='</div><button type="button" class="go">Check my answers</button><p class="result" aria-live="polite"></p>';
+    s.innerHTML=html;host.appendChild(s);
+    s.querySelector('.go').addEventListener('click',function(){
+      var picked=[].slice.call(s.querySelectorAll('input:checked')).map(function(c){return +c.getAttribute('data-i');});
+      var ok=picked.length===e.a.length&&e.a.every(function(i){return picked.indexOf(i)>-1;});
+      var r=s.querySelector('.result');r.className='result'+(ok?' ok':'');
+      var key=e.a.length?'Flags: '+e.a.map(function(i){return Q[i];}).join(', ')+'. ':'No flags. ';
+      r.textContent=(ok?'Correct. ':'Not quite. ')+key+e.why;
+    });
+  });
+})();
+</script>
+</body>
+</html>
